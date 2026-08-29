@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- Pengunci skala native agar tampilan responsif dan tidak zoom-out di HP -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>APS System Design - aturuang</title>
+  
+  <!-- KONFIGURASI PWA & FAVICON CDN -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1JO3SW7p1749mAkSeg5g6UST5tT9j51U9">
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/12ncv2-j7nSD-4uzvHdsMrZuD7HGbhXmh">
+  <meta name="theme-color" content="#0f172a">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0f172a;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- IFRAME APPS SCRIPT WRAPPER WITH YOUR SPECIFIC EXEC URL -->
+  <iframe 
+    src="https://script.google.com/macros/s/AKfycbxlV_erTWiOa5YPBKAXftjzBdaNXQZfncniRhB7aW0G9rsFwLCoBr4eR2HTuuHgPmZu/exec" 
+    allow="geolocation; microphone; camera; clipboard-write"
+    title="aturuang PWA Container">
+  </iframe>
+
+  <!-- REGISTRASI SERVICE WORKER PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('✅ PWA Service Worker Berhasil Terdaftar! Scope:', reg.scope))
+          .catch(err => console.log('❌ Registrasi Service Worker Gagal: ', err));
+      });
+    }
+  </script>
+</body>
+</html>
